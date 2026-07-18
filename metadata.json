@@ -1,0 +1,8 @@
+{
+  "name": "Trading Course Subscription Manager",
+  "description": "Premium black-and-gold subscription management panel with secure RBAC, live subscriber monitoring, and payment analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

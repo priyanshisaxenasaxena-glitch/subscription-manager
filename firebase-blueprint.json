@@ -1,0 +1,92 @@
+{
+  "entities": {
+    "subscriber": {
+      "title": "subscriber",
+      "description": "A trading course subscriber with subscription period, plan, and payment tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fullName": { "type": "string", "maxLength": 100 },
+        "phoneNumber": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 100 },
+        "telegramUsername": { "type": "string", "maxLength": 50 },
+        "coursePlan": { "type": "string", "enum": ["1 Month", "3 Months", "6 Months", "1 Year", "Lifetime"] },
+        "paymentDate": { "type": "string" },
+        "subscriptionStartDate": { "type": "string" },
+        "subscriptionEndDate": { "type": "string" },
+        "paymentAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["Stripe", "PayPal", "Bank Transfer", "Crypto", "Credit Card"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Active", "Expiring Soon", "Expired"] },
+        "daysRemaining": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["fullName", "phoneNumber", "telegramUsername", "coursePlan", "paymentDate", "subscriptionStartDate", "subscriptionEndDate", "paymentAmount", "paymentMethod", "status", "daysRemaining"]
+    },
+    "paymentHistory": {
+      "title": "paymentHistory",
+      "description": "Historic payments and renewal records.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subscriberId": { "type": "string" },
+        "subscriberName": { "type": "string", "maxLength": 100 },
+        "plan": { "type": "string" },
+        "amount": { "type": "number" },
+        "paymentDate": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "receiptNumber": { "type": "string" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["subscriberId", "subscriberName", "plan", "amount", "paymentDate", "startDate", "endDate", "paymentMethod", "receiptNumber"]
+    },
+    "settings": {
+      "title": "settings",
+      "description": "Global business configuration for the trading course business.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "maxLength": 100 },
+        "logoUrl": { "type": "string" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "reminderDays": { "type": "number" },
+        "theme": { "type": "string", "enum": ["dark", "light"] }
+      },
+      "required": ["businessName", "currency", "reminderDays", "theme"]
+    },
+    "user": {
+      "title": "user",
+      "description": "Admin dashboard user profile containing role specifications.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string" },
+        "fullName": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["Viewer", "Editor", "Administrator"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["email", "fullName", "role"]
+    }
+  },
+  "firestore": {
+    "/subscribers/{subscriberId}": {
+      "schema": "subscriber",
+      "description": "Trading course subscribers collection."
+    },
+    "/payments/{paymentId}": {
+      "schema": "paymentHistory",
+      "description": "Subscription payment history logs."
+    },
+    "/settings/config": {
+      "schema": "settings",
+      "description": "Singleton configuration document."
+    },
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "Dashboard user collection mapped by auth UID."
+    }
+  }
+}
